@@ -4,7 +4,7 @@ We appreciate your choice to engage with our bot SMITE. Upon initial interaction
 
 ***
 
-### Add the app
+## Add the app
 
 In order to start using SMITE. go to our discord server and add SMITE either in your server (your nation's server) or **"try it now"** if you do not want to create a currency (more on that later)
 
@@ -26,9 +26,9 @@ Try this:
 
 ***
 
-### Currency Creation
+## Currency Creation
 
-In order to create a currency you must use the **_/create_currency_** command
+In order to create a currency you must use the `/create_currency` command
 
 **(PLEASE NOTE THAT CURRENCIES CANNOT BE DELETED BUT YOU CAN EDIT THEIR NAME AND TICKER)**
 
@@ -44,34 +44,36 @@ The command above shows that you need to input 3 things
 ***
 
 
-### Transfer Funds
+## Transfer Funds
 
 To transfer funds (Send money), you will need to get the address of the receiver.
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/1ab69909-88f3-4317-bd20-6ec5963bf9fa)
+![image](https://github.com/psg4220/SMITE/assets/73107844/8fad795c-0dda-4455-aca2-4305c1765b8d)
 
 In order to get the receiver address, you must ask the one that you sending your money to,
 to execute /address into the SMITE bot.
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/07de351f-8782-4192-b644-0ec3903533bd)
+![image](https://github.com/psg4220/SMITE/assets/73107844/9cd3a14e-0ab7-485b-98f2-b2f1af3f7501)
 
 The receiver should enter either the **name of your currency** or the **ticker**
 
 To enter a ticker just simply add `$` at the start of your input like this:
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/c5d8ab60-c466-46e4-973e-51ac5eb76896)
+![image](https://github.com/psg4220/SMITE/assets/73107844/8f5dcd18-147e-4d8c-8ef5-fcd2ccc8417d)
 
 But if you want to enter a name, simply just put the whole name:
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/117522c4-6855-4a5e-bfb8-fe4120b7c587)
+![image](https://github.com/psg4220/SMITE/assets/73107844/af57d45f-9c64-4eab-92da-6e5d2c80c85a)
 
 Once you've entered the currency at the `/address` the result will be this:
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/2efbf7f4-13d3-47a2-9c08-f26a74346f68)
+![image](https://github.com/psg4220/SMITE/assets/73107844/240f2bf2-eb5d-4f9f-b228-d988582fcfb3)
 
-It looks like it didn't show the address, but the receiver needs to click it to **unhide** it.
+At first. It looks like it didn't show the address, but the receiver needs to click it to **unhide** it.
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/46bda506-1caf-4820-bc68-ece17a902fa6)
+![image](https://github.com/psg4220/SMITE/assets/73107844/12241d5c-24dc-43eb-9fc3-be53d244b15f)
+
+![image](https://github.com/psg4220/SMITE/assets/73107844/ed13f2da-eb7d-4873-b064-b0b544a1059e)
 
 Now that you got the address you can now input it into the receiver_address field
 
@@ -79,41 +81,49 @@ Now that you got the address you can now input it into the receiver_address fiel
 
 
 ***
-### Trading
+## Trading
 
 To be able to exchange foreign micronational currencies, the `/trade` command will list or fulfill your trade.
+But first, you must understand how trades work.
 
-There are 3 stages of a trade.
+**There are 3 stages of a trade.**
 
 * Trade Listed
 * Trade Partially Fulfilled
 * Trade Fulfilled
 
 
-**Trade Listed** means that a trade didn't find any matching trades, So the bot just listed your trade into the market for people to buy or sell it to.
+### Trade Listed
+
+* **Trade listed means that a trade didn't find any matching trades, So the bot just listed your trade into the market for people to buy or sell it to.**
 
 **Example:**
 
-_You keep finding buyers for your apples but you didn't find one._
+> _You keep finding buyers for your apples but you didn't find one._
 
-_So you put your apples at a stall to sell it and see if people will buy it._
+> _So you put your apples at a stall to sell it and see if people will buy it._
 
-**Trade Partially Fulfilled** means that some of the amount was fulfilled. Therefore the trade was not yet closed.
+### Trade Partially Fulfilled
 
-**Example:**
-
-_You have 5 apples. A buyer buys 2. You still have 3 apples._
-
-_Therefore you're still not finished selling and stayed at your stall._
-
-**Trade Fulfilled** means that all of the trades was fulfilled.
+* **It means that some of the amount was fulfilled. Therefore the trade was not yet closed.**
 
 **Example:**
 
-_You have 2 apples. A buyer buys 2. You have 0 apples._
+> _You have 5 apples. A buyer buys 2. You still have 3 apples._
 
-_Therefore you're finished and left the stall_
+> _Therefore you're still not finished selling and stayed at your stall._
 
+### Trade Fulfilled 
+
+* **It means that all of the trades was fulfilled.**
+
+**Example:**
+
+> _You have 2 apples. A buyer buys 2. You have 0 apples._
+
+> _Therefore you're finished and left the stall_
+
+### Currency Pairs
 
 Now if you want to trade currencies to one another, you will need to specify a currency pair (AKA trading pair, ticker pair)
 
@@ -128,12 +138,60 @@ The ticker you chose is:
 
 _**NCTD/XCEN**_
 
-**NCTD** is the _base_ while **XCEN** is **the _quote_**
+**NCTD/XCEN** means that **NCTD** is the _base_ while **XCEN** is **the _quote_**
 
-**This simply means that, how many XCEN does it take to buy 1 NCTD** 
+* **This simply means that, how many XCEN does it take to buy 1 NCTD** 
 
+* **Or in other words, how much is the price of 1 NCTD in XCEN**
 
-# To be continued
+### Placing a trade
+
+Using `/trade` you can list your currency at a specific market.
+
+Using the example last time. I will show you how to **BUY** or **SELL** currencies using this command.
+
+**Example:**
+
+Lets say you got a balance of **1000 XCEN** and you want 10 NCTD.
+
+And your currency pair of choice is NCTD/XCEN
+
+To begin. Go and execute `/trade_list`
+
+![image](https://github.com/psg4220/SMITE/assets/73107844/8a3e4493-a1ba-48c8-9f22-e0d093d8bcb4)
+
+Now as you can see, the trade_type is **SELL** since we want to show the **people who wants to sell NCTD**
+
+If you enter this command it will show you this.
+
+![image](https://github.com/psg4220/SMITE/assets/73107844/b3daf124-9bbe-4c09-ab35-9e921a6d979e)
+
+This will show you the active trades at the moment.
+
+TIPS: 
+* You need to always chose the **FIRST TRADE** which in this example is `Trade No. 4`
+* If you trade greater than the amount of the top trade. It will list it.
+
+So, now that you saw the top trade. You chose the price **10.5 XCEN** and construct your trade.
+
+![image](https://github.com/psg4220/SMITE/assets/73107844/46be5c0a-583f-4bb5-af12-49742e4e2c46)
+
+**What does this meant?**
+
+This command says that you want to **BUY** **10 NCTD** for the price of **10.5 XCEN** per **NCTD**
+
+If you execute this command, it will deduct **105 XCEN** at your balance, and add **10 NCTD**
+
+![image](https://github.com/psg4220/SMITE/assets/73107844/26a711c5-717f-4464-bf95-b64c79f3865f)
+
+If it shows this, then your trade is successfully fulfilled.
+
+It has the same procedure if you want to sell NCTD. just reverse.
+
+So if you are selling NCTD, you will need to execute `/trade_list NCTD XCEN BUY` and obviously.
+
+In trade `/trade SELL NCTD XCEN 10.5 10`
+
 
 
 
