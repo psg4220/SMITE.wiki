@@ -6,3 +6,15 @@ This was developed by me (psg4220) to solve the underlying problems faced by mic
 
 
 ### User Guide
+
+* [Getting Started](https://github.com/psg4220/SMITE/wiki/Getting-Started)
+    * [Add the app](https://github.com/psg4220/SMITE/wiki/Getting-Started#add-the-app)
+    * [Currency Creation](https://github.com/psg4220/SMITE/wiki/Getting-Started#currency-creation)
+    * [Transfer Funds](https://github.com/psg4220/SMITE/wiki/Getting-Started#transfer-funds)
+    * [Trading](https://github.com/psg4220/SMITE/wiki/Getting-Started#trading)
+        * [Trade Listed](https://github.com/psg4220/SMITE/wiki/Getting-Started#trade-listed)
+        * [Trade Partially Fulfilled](https://github.com/psg4220/SMITE/wiki/Getting-Started#trade-partially-fulfilled)
+        * [Trade Fulfilled](https://github.com/psg4220/SMITE/wiki/Getting-Started#trade-fulfilled)
+        * [Currency Pairs](https://github.com/psg4220/SMITE/wiki/Getting-Started#currency-pairs)
+        * [Placing a trade](https://github.com/psg4220/SMITE/wiki/Getting-Started#placing-a-trade)
+
