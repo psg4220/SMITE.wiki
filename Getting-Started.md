@@ -67,24 +67,39 @@ But if you want to enter a name, simply just put the whole name:
 
 Once you've entered the currency at the `/address` the result will be this:
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/240f2bf2-eb5d-4f9f-b228-d988582fcfb3)
+![image](https://github.com/psg4220/SMITE/assets/73107844/12241d5c-24dc-43eb-9fc3-be53d244b15f)
 
 At first. It looks like it didn't show the address, but the receiver needs to click it to **unhide** it.
 
-![image](https://github.com/psg4220/SMITE/assets/73107844/12241d5c-24dc-43eb-9fc3-be53d244b15f)
-
 ![image](https://github.com/psg4220/SMITE/assets/73107844/ed13f2da-eb7d-4873-b064-b0b544a1059e)
 
-Now that you got the address you can now input it into the receiver_address field
+Now that the receiver got the address, The receiver can send the address to you so that you can input it into the receiver_address field
 
 ![image](https://github.com/psg4220/SMITE/assets/73107844/ba271614-f35f-414a-beb1-105c8a098a62)
 
 
 ***
+
+## View Balance
+
+To view your balance, simply just execute the `/balance` command
+
+You can search by ticker. Just add `$` at the start of the ticker
+
+![image](https://github.com/psg4220/SMITE/assets/145983816/f0fae5f7-8d97-461e-a7fe-a25d3e95ce96)
+
+Or you can just search the name
+
+![image](https://github.com/psg4220/SMITE/assets/145983816/4f8d5067-5dc4-4745-898d-5e380e7d9f6c)
+
+***
+
 ## Trading
 
 To be able to exchange foreign micronational currencies, the `/trade` command will list or fulfill your trade.
 But first, you must understand how trades work.
+
+**NOTE: Users find difficulty to use this command. Please read the examples and methods below. If you still didn't get it, feel free to chat PSG420 at our discord server.**
 
 **There are 3 stages of a trade.**
 
@@ -124,6 +139,8 @@ But first, you must understand how trades work.
 > _Therefore you're finished and left the stall_
 
 ### Currency Pairs
+
+* A [currency pair](https://www.investopedia.com/terms/c/currencypair.asp) is the quotation of two different currencies, with the value of one currency being quoted against the other. The first listed currency of a currency pair is called the [base currency](https://www.investopedia.com/terms/b/basecurrency.asp), and the second currency is called the [quote currency](https://www.investopedia.com/terms/q/quotecurrency.asp).
 
 Now if you want to trade currencies to one another, you will need to specify a currency pair (AKA trading pair, ticker pair)
 
@@ -182,17 +199,17 @@ This command says that you want to **BUY** **10 NCTD** for the price of **10.5 X
 
 If you execute this command, it will deduct **105 XCEN** at your balance, and add **10 NCTD**
 
+**What if I sell?**
+
+The command below means that you want to **SELL** **10 NCTD** for the price of **10.5 XCEN** per **NCTD**
+
+![image](https://github.com/psg4220/SMITE/assets/145983816/ff4e4d2c-5746-4877-a828-1b936e532e8a)
+
+Then if you execute this command, you will receive **105 XCEN** at your balance, and deduct **10 NCTD**
+
 ![image](https://github.com/psg4220/SMITE/assets/73107844/26a711c5-717f-4464-bf95-b64c79f3865f)
 
 If it shows this, then your trade is successfully fulfilled.
-
-It has the same procedure if you want to sell NCTD. just reverse.
-
-So if you are selling NCTD, you will need to execute `/trade_list NCTD XCEN BUY` and obviously.
-
-In trade `/trade SELL NCTD XCEN 10.5 10`
-
-
 
 
 
