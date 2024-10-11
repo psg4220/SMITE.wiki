@@ -41,6 +41,92 @@ The command above shows that you need to input 3 things
 3. Initial Supply: How many money will you print upon creation `ex. 1000000`
 
 
+### Command: `/create_currency`
+**Description:** Creates a new currency. *(ONE TIME ONLY)*
+
+**Usage:**
+```
+/create_currency name:<currency_name> ticker:<ticker_symbol> initial_supply:<amount>
+```
+
+### Parameters:
+- `name`: The name of your currency. (String)
+- `ticker`: A ticker symbol (3 or 4 characters long, no symbols or numbers). (String)
+- `initial_supply`: The amount of money you want to mint initially. (Float)
+
+### Permissions:
+- **Administrator only**: You must have admin privileges to create a currency.
+- **Server Only**: This command cannot be used in direct messages. It must be executed in a server.
+
+### Validation Rules:
+1. **Ticker Format**:
+   - The ticker must be between 3 to 4 letters long.
+   - The ticker cannot contain symbols or numbers.
+2. **Blacklist Check**:
+   - The ticker must not be on the blacklist.
+3. **Decimal Precision**:
+   - Initial supply can have a maximum of 4 decimal places.
+4. **Initial Supply Limit**:
+   - Must be greater than 0.0001 and less than 999,999,999,999,999.
+
+### Success Response:
+```
+✅ Currency {name} ({ticker}) has been created successfully!
+```
+
+### Error Responses:
+- **Not in Server**:
+   ```
+   ** Use this command in your server. **
+   ```
+- **No Admin Privileges**:
+   ```
+   ** You must be the admin of the server to create a currency. **
+   ```
+- **Invalid Ticker Format**:
+   ```
+   > ## ⛔ Failed to create a currency
+   > ⚠️ Your ticker is not a valid format.
+   > `Make sure that your ticker doesn't contain symbols or numbers.`
+   > `Tickers should be 3 or 4 letters long.`
+   ```
+- **Ticker Blacklisted**:
+   ```
+   > ## ⛔ Failed to create a currency
+   > ⚠️ Your ticker was found in a blacklist.
+   > Make sure your ticker does not exist yet anywhere.
+   ```
+- **Excessive Decimal Places**:
+   ```
+   > ## ⛔ Failed to create a currency
+   > ⚠️ Maximum of 4 decimal places only.
+   ```
+- **Invalid Initial Supply**:
+   ```
+   > ## ⛔ Failed to create a currency
+   > ⚠️ Initial supply should be less than 999,999,999,999,999 or greater than 0.0001.
+   ```
+
+### Common Failures:
+- **Existing Currency by User**:
+   ```
+   > ## ⛔ Failed to create a currency ⛔
+   > ⚠️ You have already created a currency.
+   > ⚠️ Ensure the currency name does not already exist.
+   ```
+- **Server Already Has a Currency**:
+   ```
+   > ## ⛔ Failed to create a currency
+   > ⚠️ Server already has a currency.
+   ```
+
+### Exception Handling:
+If something goes wrong internally, the bot will return:
+```
+Something went wrong: <error_message>
+``` 
+
+
 ***
 
 
@@ -92,6 +178,91 @@ Or you can just search the name
 
 ![image](https://github.com/psg4220/SMITE/assets/145983816/4f8d5067-5dc4-4745-898d-5e380e7d9f6c)
 
+Here's a Discord-style markup documentation for the `transfer` command:
+
+### Command: `/transfer`
+**Description:** Transfers a specific amount of currency to a receiver's address.
+
+**Usage:**
+```
+/transfer receiver_address:<address> amount:<amount>
+```
+
+### Parameters:
+- `receiver_address`: The receiver's wallet address (String).
+- `amount`: The amount of currency to transfer. (Float)
+
+### Validation Rules:
+1. **Decimal Precision**:
+   - The amount can have a maximum of 4 decimal places.
+2. **Amount Range**:
+   - The amount should not be below 0.0001 or above 999,999,999,999,999.
+
+### Confirmation Step:
+After providing the `receiver_address` and `amount`, the bot will confirm the transfer with a message:
+
+```
+## ⚠️ You are about to transfer ***<amount>*** of ***<currency_name>(<currency_ticker>)*** to the receiver address: <receiver_address>
+
+### Click confirm to transfer.
+```
+
+Buttons:
+- **Confirm**: Completes the transfer.
+- **Cancel**: Cancels the transfer.
+
+### Success Response:
+Upon successful transfer:
+```
+> ## ✅ TRANSFER COMPLETED
+> Transaction Receipt UUID:
+> **<receipt_id>**
+
+> 💸 You Received <amount> of <currency_name>(<currency_ticker>)
+> 🧾 Transaction Receipt UUID: <receipt_id>
+```
+
+### Error Responses:
+- **Invalid Decimal Places**:
+   ```
+   > ## ⚠️ Maximum number of decimal places is reached (4 max)
+   ```
+- **Invalid Amount Range**:
+   ```
+   > ## ⚠️ Amount should not be below 0.0001 and above 999,999,999,999,999
+   ```
+- **Invalid Receiver Address**:
+   ```
+   > ## ⛔ TRANSFER FAILED ⛔
+   > ⚠️ **Receiver address doesn't exist**
+   ```
+- **Non-Existent Sender Address**:
+   ```
+   > ## ⛔ TRANSFER FAILED ⛔
+   > ⚠️ **Your address in this currency doesn't exist**
+   ```
+- **Insufficient Funds**:
+   ```
+   > ## ⛔ TRANSFER FAILED ⛔
+   > ⚠️ **Insufficient Funds**
+   ```
+- **Sending to Own Address**:
+   ```
+   > ## ⛔ TRANSFER FAILED ⛔
+   > ⚠️ **You cannot send funds to your own address**
+   ```
+- **Invalid Amount (Zero or Negative)**:
+   ```
+   > ## ⛔ TRANSFER FAILED ⛔
+   > ⚠️ **Amount (<amount>) cannot be less than or equal to zero**
+   ```
+
+### Cancel Response:
+If the user cancels the transfer:
+```
+Cancelled
+```
+
 ***
 
 ## Trading
@@ -138,9 +309,147 @@ But first, you must understand how trades work.
 
 > _Therefore you're finished and left the stall_
 
+Here's a Discord-style markup documentation for both the `/trade` and `/trade_cancel` commands:
+
+---
+
+### Command: `/trade`
+**Description:** Facilitates buying or selling currencies on the market.
+
+**Usage:**
+```
+/trade trade_type:<buy|sell> base_ticker:<base_currency> quote_ticker:<quote_currency> price:<price> amount:<amount>
+```
+
+#### Parameters:
+- `trade_type`: Choose either "BUY" or "SELL".
+- `base_ticker`: The ticker of the base currency you want to trade.
+- `quote_ticker`: The ticker of the quote currency.
+- `price`: The price you're willing to pay for one unit of the base currency.
+- `amount`: The amount of the base currency you want to buy or sell.
+
+#### Validation Rules:
+1. **Price and Amount Range**:
+   - Values should be between `0.0001` and `999,999,999,999,999`.
+2. **Decimal Precision**:
+   - Both price and amount can have a maximum of 4 decimal places.
+3. **Spread Limit**:
+   - If the price exceeds the spread limit (1000 units) from the market's bid/ask price, the trade will not be accepted.
+
+#### Trade Flow:
+- **BUY** or **SELL**: The bot will determine the type of trade based on the selected option.
+- **Successful Listing**:
+  ```
+  > ## ✅Buy Order listed
+  > ⚠️ Copy this: `Trade Number: <trade_number>`
+  > `Note: If list takes too long to fulfill, consider adjusting the price and/or amount.`
+  ```
+- **Immediate Fulfillment**:
+  ```
+  > ### ✅Bought <base_ticker> for <price> <quote_ticker>
+  ```
+
+#### Error Responses:
+- **Invalid Price or Amount**:
+   ```
+   > ⚠️ Initial supply should be less than 999,999,999,999,999 or greater than 0.0001.
+   ```
+- **Invalid Decimal Places**:
+   ```
+   > ⚠️ Maximum of 4 decimal places only.
+   ```
+- **Insufficient Funds**:
+   ```
+   > ## ❌Trade failed
+   > ### Insufficient Funds
+   ```
+- **Non-Existent Tickers**:
+   ```
+   > ## ⛔ Trade failed
+   > ### Base or Quote ticker does not exist
+   ```
+
+#### Notifications:
+- If the trade is fulfilled:
+  ```
+  > ## 💱✅ Your Trade (№ <trade_number>) has been fulfilled.
+  ```
+
+---
+
+### Command: `/trade_cancel`
+**Description:** Cancels a previously listed trade order.
+
+**Usage:**
+```
+/trade_cancel trade_number:<trade_number>
+```
+
+#### Parameters:
+- `trade_number`: The number of the trade to cancel (provided when the trade is listed).
+
+#### Responses:
+- **Successful Cancellation**:
+  ```
+  > ## 📪 Trade Order Closed
+  ```
+- **Trade Not Found**:
+  ```
+  > ## ⛔ Fail to Close trade
+  > ### ⚠️ Trade doesn't exist!
+  ```
+- **Unauthorized Closure**:
+  ```
+  > ## ⛔ Fail to Close trade
+  > ### ⚠️ Trade is not yours!
+  ```
+
+
+
+
 ### Currency Pairs
 
-* A [currency pair](https://www.investopedia.com/terms/c/currencypair.asp) is the quotation of two different currencies, with the value of one currency being quoted against the other. The first listed currency of a currency pair is called the [base currency](https://www.investopedia.com/terms/b/basecurrency.asp), and the second currency is called the [quote currency](https://www.investopedia.com/terms/q/quotecurrency.asp).
+* A [currency pair](https://www.investopedia.com/terms/c/currencypair.asp) is the quotation of two different currencies, with the value of one currency being quoted against the other. The first listed currency of a currency pair is called the [base currency](https://www.investopedia.com/terms/b/basecurrency.asp), and the second currency is called the [quote currency](https://www.investopedia.com/terms/q/quotecurrency.asp).Here’s the Discord-style markup documentation for the `/trade_list` command:
+
+---
+
+### Command: `/trade_list`
+**Description:** Lists active trades in a specific market, showing either buy or sell orders for a chosen pair of currencies.
+
+**Usage:**
+```
+/trade_list base_ticker:<base_currency> quote_ticker:<quote_currency> trade_type:<buy|sell> [page:<page_number>]
+```
+
+#### Parameters:
+- `base_ticker`: The ticker symbol for the base currency in the trade (e.g., `BTC`, `ETH`).
+- `quote_ticker`: The ticker symbol for the quote currency in the trade (e.g., `USD`, `EUR`).
+- `trade_type`: Specifies whether to list "BUY" or "SELL" orders.
+- `page` (optional): The page number of the trade list, default is `1`.
+
+#### Example:
+```
+/trade_list base_ticker:BTC quote_ticker:USD trade_type:BUY page:2
+```
+
+#### Responses:
+- **No Active Trades**:
+  ```
+  > ### No active trades found
+  ```
+
+- **List of Trades**:
+  ```
+  > `TRADE LIST (BUY ORDERS)`
+  > `==========`
+  > `Trade No. 12345`
+  > `Wants to BUY`
+  > `0.5 BTC`
+  > `For the price of 50,000 USD`
+  > `==========`
+  > `PAGE 1`
+  > `==========`
+  ```
 
 Now if you want to trade currencies to one another, you will need to specify a currency pair (AKA trading pair, ticker pair)
 
